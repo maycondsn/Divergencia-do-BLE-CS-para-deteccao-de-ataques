@@ -1,0 +1,12 @@
+
+__pycache__/
+*.pyc
+
+sessoes/atacado/
+
+analise/
+
+sessoes/**/*.log
+
+ras_initiator/build/
+ras_reflector/build/

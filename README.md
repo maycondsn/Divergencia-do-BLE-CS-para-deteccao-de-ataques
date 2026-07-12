@@ -57,9 +57,6 @@ python3 resposta_injecao.py
 
 # figura da separacao dos conjuntos por janela
 python3 hist_progressao.py
-
-# verificacao de todos os numeros
-python3 verifica_cap4.py       # imprime "0 divergencias"
 ```
 
 ## Observações

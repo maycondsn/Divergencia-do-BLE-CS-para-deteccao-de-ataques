@@ -2,8 +2,6 @@
 __pycache__/
 *.pyc
 
-sessoes/atacado/
-
 analise/
 
 sessoes/**/*.log

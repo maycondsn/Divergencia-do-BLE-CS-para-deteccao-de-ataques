@@ -41,25 +41,27 @@ python3 hist_progressao.py
 python3 verifica_cap4.py       # imprime "0 divergencias"
 ```
 
-## Arquivos
-
-| Arquivo | Papel |
-|---------|-------|
-| `cs_de.py` | estimadores RTT, Phase Slope e IFFT |
-| `relay_attack.py` | injeção dos vetores de ataque (atraso e rampa de fase) |
-| `gerar_atacados.py` | aplica o ataque sobre o dataset |
-| `calibracao.py` | offset de calibração e RTT calibrado por distância |
-| `analisar_validacao.py` | validação da reimplementação Python contra o firmware |
-| `resposta_injecao.py` | resposta linear dos estimadores à injeção |
-| `sweep_janela.py` | taxa de detecção por tamanho de janela |
-| `regime_tabela.py` | dispersão da divergência e separação em regimes |
-| `abstencao.py` | decisão do detector (decide/abstém) por distância |
-| `hist_progressao.py` | histograma dos conjuntos normal e atacado por janela |
-| `verifica_cap4.py` | recalcula os resultados e confere |
-| `dump.py` | captura dos buffers via porta serial |
-| `ras_initiator/`, `ras_reflector/` | firmware (fonte) usado na coleta |
+## Estrutura do projeto
+```
+~/analise/
+├── ras_initiator/                  # Firmware do initiator 
+├── ras_reflector/                  # Firmware do reflector (sem alterações)
+├── sessoes/                        # Datasets
+│   ├── dataset                     # Coleta
+│   └── atacado                     # Gerado após a injeção
+├── abstencao.py                    # Decisão do detector (decide/abstém) por distância
+├── analisar_validacao.py           # Validação da reimplementação Python contra o firmware
+├── calibracao.py                   # Offset de calibração e RTT calibrado por distância
+├── cs_de.py                        # Estimadores RTT, Phase Slope e IFFT
+├── dump.py                         # Captura dos buffers via porta serial
+├── gerar_atacados.py               # Aplica o ataque sobre o dataset
+├── hist_progressao.py              # Histograma dos conjuntos normal e atacado por janela
+├── regime_tabela.py                # Dispersão da divergência e separação em regimes
+├── relay_attack.py                 # Injeção dos vetores de ataque (atraso e rampa de fase)
+├── resposta_injecao.py             # Resposta linear dos estimadores à injeção
+└── sweep_janela.py                 # Taxa de detecção por tamanho de janela
+```
 
 ## Observações
 
 - Rode `gerar_atacados.py` antes dos scripts do detector, que leem `sessoes/atacado/`.
-- `sessoes/atacado/` e `analise/` são gerados e não são versionados.

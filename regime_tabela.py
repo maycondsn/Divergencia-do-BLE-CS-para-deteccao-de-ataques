@@ -1,14 +1,3 @@
-"""regime_tabela.py - separa as distancias em dois regimes por dispersao.
-
-CONSOME os arquivos atacados. Para cada distancia:
-  - div_MAD: dispersao (MAD) da divergencia RTT-IFFT no baseline (coluna
-    rtt_minus_ifft_orig), sem ataque. Mede o quao instavel/multicaminho e o ponto.
-  - deteccao@W40: taxa de deteccao (janela W=40, FP alvo 5%) sob o ataque ja
-    aplicado no arquivo (coluna rtt_minus_ifft_atk).
-
-Ordena por div_MAD para evidenciar o vao que separa os dois regimes.
-
-"""
 import os
 import numpy as np
 import pandas as pd

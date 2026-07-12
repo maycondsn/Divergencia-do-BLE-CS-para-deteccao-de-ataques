@@ -16,6 +16,27 @@ distância real.
 pip install numpy pandas matplotlib
 ```
 
+## Estrutura do projeto
+```
+~/analise/
+├── ras_initiator/                  # Firmware do initiator 
+├── ras_reflector/                  # Firmware do reflector (sem alterações)
+├── sessoes/                        # Datasets
+│   ├── dataset                     # Coleta
+│   └── atacado                     # Gerado após a injeção
+├── abstencao.py                    # Decisão do detector (decide/abstém) por distância
+├── analisar_validacao.py           # Validação da reimplementação Python contra o firmware
+├── calibracao.py                   # Offset de calibração e RTT calibrado por distância
+├── cs_de.py                        # Estimadores RTT, Phase Slope e IFFT
+├── dump.py                         # Captura dos buffers via porta serial
+├── gerar_atacados.py               # Aplica o ataque sobre o dataset
+├── hist_progressao.py              # Histograma dos conjuntos normal e atacado por janela
+├── regime_tabela.py                # Dispersão da divergência e separação em regimes
+├── relay_attack.py                 # Injeção dos vetores de ataque (atraso e rampa de fase)
+├── resposta_injecao.py             # Resposta linear dos estimadores à injeção
+└── sweep_janela.py                 # Taxa de detecção por tamanho de janela
+```
+
 ## Como reproduzir
 
 Rode a partir desta pasta (os caminhos são relativos a ela).
@@ -39,27 +60,6 @@ python3 hist_progressao.py
 
 # verificacao de todos os numeros
 python3 verifica_cap4.py       # imprime "0 divergencias"
-```
-
-## Estrutura do projeto
-```
-~/analise/
-├── ras_initiator/                  # Firmware do initiator 
-├── ras_reflector/                  # Firmware do reflector (sem alterações)
-├── sessoes/                        # Datasets
-│   ├── dataset                     # Coleta
-│   └── atacado                     # Gerado após a injeção
-├── abstencao.py                    # Decisão do detector (decide/abstém) por distância
-├── analisar_validacao.py           # Validação da reimplementação Python contra o firmware
-├── calibracao.py                   # Offset de calibração e RTT calibrado por distância
-├── cs_de.py                        # Estimadores RTT, Phase Slope e IFFT
-├── dump.py                         # Captura dos buffers via porta serial
-├── gerar_atacados.py               # Aplica o ataque sobre o dataset
-├── hist_progressao.py              # Histograma dos conjuntos normal e atacado por janela
-├── regime_tabela.py                # Dispersão da divergência e separação em regimes
-├── relay_attack.py                 # Injeção dos vetores de ataque (atraso e rampa de fase)
-├── resposta_injecao.py             # Resposta linear dos estimadores à injeção
-└── sweep_janela.py                 # Taxa de detecção por tamanho de janela
 ```
 
 ## Observações
